@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #146C43;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D1F2E1;
+  --color-on-success-container: #0A3622;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  --color-light-primary: #005147;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0F6B5E;
+  --color-light-on-primary-container: #99E8D8;
+  --color-light-secondary: #904D00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FE932C;
+  --color-light-on-secondary-container: #663500;
+  --color-light-tertiary: #723625;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #8F4D3A;
+  --color-light-on-tertiary-container: #FFCFC2;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F7FAF8;
+  --color-light-on-background: #181C1B;
+  --color-light-surface: #F7FAF8;
+  --color-light-surface-dim: #D7DBD8;
+  --color-light-surface-bright: #F7FAF8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F4F2;
+  --color-light-surface-container: #EBEFEC;
+  --color-light-surface-container-high: #E6E9E6;
+  --color-light-surface-container-highest: #E0E3E1;
+  --color-light-on-surface: #181C1B;
+  --color-light-surface-variant: #DAE5E1;
+  --color-light-on-surface-variant: #3F4946;
+  --color-light-outline: #6F7976;
+  --color-light-outline-variant: #BEC9C5;
+  --color-light-inverse-surface: #2D3130;
+  --color-light-inverse-on-surface: #EEF1EF;
+  --color-light-inverse-primary: #86D5C5;
+
+  --font-display: "Archivo", sans-serif;
+  --font-headline: "Archivo", sans-serif;
+  --font-title: "Archivo", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 24px;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.15px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 600;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+  .text-mono-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

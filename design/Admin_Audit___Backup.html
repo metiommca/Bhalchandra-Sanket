@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Audit &amp; Backup — MediStock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="812e0716ae7b23d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005147',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B5E',
+        'light-on-primary-container': '#99E8D8',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#723625',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8F4D3A',
+        'light-on-tertiary-container': '#FFCFC2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD8',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFEC',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE5E1',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6F7976',
+        'light-outline-variant': '#BEC9C5',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D5C5',
+        'dark-primary': '#86D5C5',
+        'dark-on-primary': '#003730',
+        'dark-primary-container': '#0F6B5E',
+        'dark-on-primary-container': '#99E8D8',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#552010',
+        'dark-tertiary-container': '#8F4D3A',
+        'dark-on-tertiary-container': '#FFCFC2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4946',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#889390',
+        'dark-outline-variant': '#3F4946',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#0D6A5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface">
+
+    <!-- Admin Left Navigation Rail -->
+    <aside class="w-60 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">MediStock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-1">Admin Governance</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <a href="../admin-pharmacies/AdminPharmacies.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_pharmacy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pharmacies</span>
+          </a>
+          <a href="#audit" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-sm bg-light-surface-variant text-light-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">policy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit &amp; backup</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-2">
+        <div class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">DV</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dev Sharma</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-10">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Audit trail &amp; disaster recovery</span>
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backup</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Run backup snapshot</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1360px] w-full mx-auto">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Audit logs &amp; backup recovery</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Append-only sensitive action log (RPO 24h / RTO 4h). Restores are verified in an isolated environment.
+          </p>
+        </div>
+
+        <!-- Backup Status Card -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Latest tested restore drill</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Snapshot SNAP-2026-12-03-0400 • Reconciled 100%</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Isolated restore passed</span>
+          </span>
+        </section>
+
+        <!-- Append-Only Audit Table -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent audit events</h2>
+          <div class="w-full overflow-x-auto border border-light-outline-variant rounded-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="py-3 px-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Timestamp</span></th>
+                  <th scope="col" class="py-3 px-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Actor</span></th>
+                  <th scope="col" class="py-3 px-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Action</span></th>
+                  <th scope="col" class="py-3 px-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Entity</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="py-3.5 px-3 tabular-nums"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03 Dec 2026, 11:36 IST</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">Ravi Kumar (Pharmacist)</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">SALE_COMPLETED</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">INV-2026-1048</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="py-3.5 px-3 tabular-nums"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03 Dec 2026, 09:15 IST</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">Asha Rao (Owner)</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">BATCH_QUARANTINED</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CFX-2511B</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="py-3.5 px-3 tabular-nums"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">02 Dec 2026, 17:40 IST</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">Dev Sharma (Admin)</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="body-md" class="font-body text-body-md">STORE_VERIFIED</span></td>
+                  <td class="py-3.5 px-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">TENANT-04</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

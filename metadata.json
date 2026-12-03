@@ -1,0 +1,6 @@
+{
+  "name": "MediStock — Smart Pharmacy Management System",
+  "description": "Multi-tenant pharmacy operations, FEFO batch inventory, atomic counter billing, financial P&L reconciliation, and public patient medicine discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
