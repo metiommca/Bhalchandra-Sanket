@@ -9,6 +9,14 @@ import { OutboxWorker } from './backend/jobs/outboxWorker.ts';
 import { seedDatabaseIfEmpty } from './backend/seeds/seedDatabase.ts';
 
 async function startServer(): Promise<void> {
+  logger.info('Starting MediStock server', {
+    nodeEnv: env.nodeEnv,
+    port: env.port,
+    mongoUriConfigured: Boolean(process.env.MONGODB_URI?.trim()),
+    jwtSecretConfigured: Boolean(process.env.JWT_SECRET?.trim()),
+    seedOnEmpty: env.seedOnEmpty,
+  });
+
   await connectDatabase();
 
   if (env.seedOnEmpty) {
@@ -61,5 +69,6 @@ startServer().catch((err) => {
   logger.error('Failed to start MediStock server', {
     error: err instanceof Error ? err.message : String(err),
   });
-  process.exit(1);
+  // Allow stdout/stderr flush before exiting so PaaS logs capture the error
+  setTimeout(() => process.exit(1), 150);
 });
