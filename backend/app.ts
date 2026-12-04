@@ -19,25 +19,27 @@ export function createApiApp(): Express {
       contentSecurityPolicy: false,
     })
   );
-  app.use(
-    cors({
-      origin: (origin, callback) => {
-        if (!origin || env.corsOrigins.includes(origin) || env.nodeEnv !== 'production') {
-          callback(null, true);
-          return;
-        }
-        callback(new Error('CORS origin not allowed'));
-      },
-      credentials: true,
-    })
-  );
+  const apiCors = cors((req, callback) => {
+    const origin = req.headers.origin;
+    const host = req.headers.host;
+    const isSameHost =
+      Boolean(origin && host) &&
+      (origin === `https://${host}` || origin === `http://${host}`);
+
+    if (!origin || isSameHost || env.corsOrigins.includes(origin) || env.nodeEnv !== 'production') {
+      callback(null, { origin: true, credentials: true });
+      return;
+    }
+    callback(new Error('CORS origin not allowed'));
+  });
+
   app.use(cookieParser());
   app.use(express.json({ limit: '1mb' }));
   app.use(requestIdMiddleware);
   app.use(requestLoggerMiddleware);
 
-  app.use('/api', apiRateLimiter, apiRouter);
-  app.use('/api/v1', apiRateLimiter, apiRouter);
+  app.use('/api', apiCors, apiRateLimiter, apiRouter);
+  app.use('/api/v1', apiCors, apiRateLimiter, apiRouter);
 
   app.use('/api', notFoundApiHandler);
   app.use('/api/v1', notFoundApiHandler);

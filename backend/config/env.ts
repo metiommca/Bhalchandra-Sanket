@@ -57,6 +57,13 @@ export function loadEnv(): EnvConfig {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  if (process.env.RENDER_EXTERNAL_URL?.trim()) {
+    corsOrigins.push(process.env.RENDER_EXTERNAL_URL.trim());
+  }
+  if (process.env.APP_URL?.trim() && process.env.APP_URL.trim() !== 'MY_APP_URL') {
+    corsOrigins.push(process.env.APP_URL.trim());
+  }
+
   return {
     nodeEnv,
     port: Number.isFinite(port) && port > 0 ? port : 3000,
