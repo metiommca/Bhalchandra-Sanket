@@ -30,8 +30,11 @@ export function loadEnv(): EnvConfig {
     rawNodeEnv === 'production' || rawNodeEnv === 'test' ? rawNodeEnv : 'development';
 
   const port = Number(process.env.PORT ?? 3000);
-  const mongodbUri =
-    process.env.MONGODB_URI?.trim() || 'mongodb://127.0.0.1:27017/medistock?replicaSet=rs0';
+  const rawMongoUri =
+    process.env.MONGODB_URI?.trim() ||
+    process.env.MONGO_URI?.trim() ||
+    process.env.DATABASE_URL?.trim();
+  const mongodbUri = rawMongoUri || 'mongodb://127.0.0.1:27017/medistock?replicaSet=rs0';
 
   const jwtSecret = process.env.JWT_SECRET?.trim();
   if (!jwtSecret && nodeEnv === 'production') {
@@ -40,7 +43,7 @@ export function loadEnv(): EnvConfig {
     );
   }
 
-  if (!process.env.MONGODB_URI?.trim() && nodeEnv === 'production') {
+  if (!rawMongoUri && nodeEnv === 'production') {
     throw new Error(
       'MONGODB_URI environment variable must be set in production (add your MongoDB Atlas replica-set URI in Render Dashboard -> Environment).'
     );

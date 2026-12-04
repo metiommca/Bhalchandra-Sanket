@@ -12,7 +12,11 @@ async function startServer(): Promise<void> {
   logger.info('Starting MediStock server', {
     nodeEnv: env.nodeEnv,
     port: env.port,
-    mongoUriConfigured: Boolean(process.env.MONGODB_URI?.trim()),
+    mongoUriConfigured: Boolean(
+      process.env.MONGODB_URI?.trim() ||
+        process.env.MONGO_URI?.trim() ||
+        process.env.DATABASE_URL?.trim()
+    ),
     jwtSecretConfigured: Boolean(process.env.JWT_SECRET?.trim()),
     seedOnEmpty: env.seedOnEmpty,
   });
