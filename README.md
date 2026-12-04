@@ -44,6 +44,6 @@ Integration tests automatically launch a local `mongod` single-node replica set 
 - API Contract: [docs/API_CONTRACT.md](file:///D:/Bhalchandra%20MCA/zip/docs/API_CONTRACT.md)
 - Database Schema: [docs/DATABASE.md](file:///D:/Bhalchandra%20MCA/zip/docs/DATABASE.md)
 - `server.ts` — Application bootstrap & Vite/static integration
-- `server/` — Modular backend (`config/`, `constants/`, `models/`, `repositories/`, `services/`, `controllers/`, `routes/`, `middlewares/`, `validators/`, `jobs/`, `seeds/`, `utils/`)
+- `backend/` — Modular backend (`config/`, `constants/`, `models/`, `repositories/`, `services/`, `controllers/`, `routes/`, `middlewares/`, `validators/`, `jobs/`, `seeds/`, `utils/`)
 - `src/` — React portals (Patient Discovery, Store Portal, Platform Admin)
 - `tests/` — Unit and integration test suites

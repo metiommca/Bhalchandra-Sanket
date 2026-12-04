@@ -1,7 +1,7 @@
 # Error Handling
 
 ## Standard Error Response Shape
-All API error responses flow through the centralized error handler (`server/middlewares/errorHandler.ts`) and return:
+All API error responses flow through the centralized error handler (`backend/middlewares/errorHandler.ts`) and return:
 
 ```json
 {

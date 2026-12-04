@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Batch, Medicine } from '../../src/shared/types.ts';
-import { computeStoreAlerts } from '../../server/services/inventory.service.ts';
-import { computeDemandForecasts } from '../../server/services/staffForecast.service.ts';
-import { hashPassword, verifyPassword } from '../../server/utils/crypto.ts';
-import { daysUntilExpiry, filterByPeriod, isBatchExpired } from '../../server/utils/date.ts';
-import { loginSchema } from '../../server/validators/auth.validator.ts';
-import { adjustBatchSchema } from '../../server/validators/inventory.validator.ts';
-import { createSaleSchema } from '../../server/validators/sales.validator.ts';
+import { computeStoreAlerts } from '../../backend/services/inventory.service.ts';
+import { computeDemandForecasts } from '../../backend/services/staffForecast.service.ts';
+import { hashPassword, verifyPassword } from '../../backend/utils/crypto.ts';
+import { daysUntilExpiry, filterByPeriod, isBatchExpired } from '../../backend/utils/date.ts';
+import { loginSchema } from '../../backend/validators/auth.validator.ts';
+import { adjustBatchSchema } from '../../backend/validators/inventory.validator.ts';
+import { createSaleSchema } from '../../backend/validators/sales.validator.ts';
 
 describe('Crypto & Password Hashing', () => {
   it('hashes and verifies matching passwords with timing-safe comparison', () => {

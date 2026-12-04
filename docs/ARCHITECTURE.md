@@ -8,7 +8,7 @@ Derived from [MediStock_System_Architecture_0a30c40a.pdf](file:///D:/Bhalchandra
 React Portals (Store / Patient / Admin)
    │  HTTPS / REST JSON (Bearer JWT + HttpOnly Refresh Cookie)
    ▼
-Express REST API (server/app.ts)
+Express REST API (backend/app.ts)
    ├── Security Edge: Helmet, CORS, Rate Limiting, Cookie Parser, Request ID
    ├── Auth & RBAC: JWT verification, Refresh Rotation, Active Tenant & Role Guard
    ├── Validation: Zod request schemas
@@ -30,7 +30,7 @@ Tenant-Aware Repositories (Mandatory storeId Scope)
    ▼
 MongoDB Replica Set (Mongoose + Transactions + Outbox Collection)
    │
-   ├──► Background Outbox Worker (server/jobs/outboxWorker.ts) — bounded retry + lease
+   ├──► Background Outbox Worker (backend/jobs/outboxWorker.ts) — bounded retry + lease
    └──► Backup Snapshot & Isolated Restore Verification Service
 ```
 

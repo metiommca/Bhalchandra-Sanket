@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createApiApp } from '../../server/app.ts';
-import { OutboxWorker } from '../../server/jobs/outboxWorker.ts';
-import { OutboxEventModel } from '../../server/models/OutboxEvent.model.ts';
+import { createApiApp } from '../../backend/app.ts';
+import { OutboxWorker } from '../../backend/jobs/outboxWorker.ts';
+import { OutboxEventModel } from '../../backend/models/OutboxEvent.model.ts';
 import { startTestMongoReplicaSet, type TestMongoContext } from './mongoTestHarness.ts';
 
 process.env.REFERENCE_DATE = '2026-12-03';

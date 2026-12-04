@@ -27,7 +27,7 @@
 - **Testing:** Vitest + Supertest (unit & integration)
 
 ## Backend Architecture
-- Modular monolith inside `server/` (`config`, `constants`, `models`, `repositories`, `services`, `controllers`, `routes`, `middlewares`, `validators`, `jobs`, `utils`) bootstrapped by `server.ts`.
+- Modular monolith inside `backend/` (`config`, `constants`, `models`, `repositories`, `services`, `controllers`, `routes`, `middlewares`, `validators`, `jobs`, `utils`) bootstrapped by `server.ts`.
 - Strict layer boundaries: Routes -> Middlewares -> Controllers -> Services -> Repositories -> MongoDB Models.
 
 ## Current Implementation Status & Phase

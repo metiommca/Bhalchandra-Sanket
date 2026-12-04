@@ -1,6 +1,6 @@
 # Input Validation Strategy
 
-All untrusted request inputs (`body`, `query`, `params`) are validated via Zod schemas in `server/validators/` using `validateRequest` middleware before entering controllers.
+All untrusted request inputs (`body`, `query`, `params`) are validated via Zod schemas in `backend/validators/` using `validateRequest` middleware before entering controllers.
 
 ## Validation Rules by Domain
 - **Auth & Onboarding:**

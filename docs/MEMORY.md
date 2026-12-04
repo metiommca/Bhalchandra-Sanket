@@ -16,7 +16,7 @@
 - None (all known MVP + frontend-backed P1 backend requirements complete).
 
 ## Important Decisions
-- Backend modularized under `server/` with `server.ts` entrypoint to keep `tsx server.ts` & Vite middleware compatibility (`DEC-002`).
+- Backend modularized under `backend/` with `server.ts` entrypoint to keep `tsx server.ts` & Vite middleware compatibility (`DEC-002`).
 - Dual API mount `/api/*` and `/api/v1/*` (`DEC-003`).
 - Error envelope includes both `message` and `error` for frontend compatibility (`DEC-005`).
 - MongoDB `OutboxEvent` + in-process `OutboxWorker` used instead of Redis for pilot (`DEC-007`).
@@ -36,8 +36,8 @@
 
 ## Important Files
 - [server.ts](file:///D:/Bhalchandra%20MCA/zip/server.ts) — Server bootstrap, DB connect, seed, Vite/static serving, worker lifecycle.
-- [server/app.ts](file:///D:/Bhalchandra%20MCA/zip/server/app.ts) — Express app factory (`createApiApp`), security & API routing.
-- [server/config/database.ts](file:///D:/Bhalchandra%20MCA/zip/server/config/database.ts) — Mongoose connection & `withDbTransaction` retry helper.
-- [server/models/Counter.model.ts](file:///D:/Bhalchandra%20MCA/zip/server/models/Counter.model.ts) — Atomic sequence generator for concurrent invoice/PO/store creation.
-- [server/middlewares/auth.ts](file:///D:/Bhalchandra%20MCA/zip/server/middlewares/auth.ts) & [authorize.ts](file:///D:/Bhalchandra%20MCA/zip/server/middlewares/authorize.ts) — JWT + session checks, RBAC, tenant isolation.
-- [server/jobs/outboxWorker.ts](file:///D:/Bhalchandra%20MCA/zip/server/jobs/outboxWorker.ts) — Lease-based transactional outbox processor.
+- [backend/app.ts](file:///D:/Bhalchandra%20MCA/zip/backend/app.ts) — Express app factory (`createApiApp`), security & API routing.
+- [backend/config/database.ts](file:///D:/Bhalchandra%20MCA/zip/backend/config/database.ts) — Mongoose connection & `withDbTransaction` retry helper.
+- [backend/models/Counter.model.ts](file:///D:/Bhalchandra%20MCA/zip/backend/models/Counter.model.ts) — Atomic sequence generator for concurrent invoice/PO/store creation.
+- [backend/middlewares/auth.ts](file:///D:/Bhalchandra%20MCA/zip/backend/middlewares/auth.ts) & [authorize.ts](file:///D:/Bhalchandra%20MCA/zip/backend/middlewares/authorize.ts) — JWT + session checks, RBAC, tenant isolation.
+- [backend/jobs/outboxWorker.ts](file:///D:/Bhalchandra%20MCA/zip/backend/jobs/outboxWorker.ts) — Lease-based transactional outbox processor.

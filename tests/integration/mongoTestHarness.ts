@@ -4,8 +4,8 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import mongoose from 'mongoose';
-import { connectDatabase, disconnectDatabase } from '../../server/config/database.ts';
-import { seedDatabaseIfEmpty } from '../../server/seeds/seedDatabase.ts';
+import { connectDatabase, disconnectDatabase } from '../../backend/config/database.ts';
+import { seedDatabaseIfEmpty } from '../../backend/seeds/seedDatabase.ts';
 
 const TEST_PORT = 27019;
 const MONGOD_BIN =

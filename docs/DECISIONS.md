@@ -8,10 +8,10 @@
 - **Date:** 2026-12-04
 
 ## DEC-002
-- **Decision:** Keep backend modular code under `server/` (`server/config`, `server/models`, `server/repositories`, `server/services`, `server/controllers`, `server/routes`, `server/middlewares`, `server/validators`, `server/jobs`, `server/utils`) with `server.ts` as entrypoint, instead of moving files into a new `backend/` root folder.
-- **Why:** Master Prompt §18 states not to unnecessarily restructure an existing backend; `package.json`, `tsconfig.json`, and `vite.config.ts` already run `tsx server.ts` with integrated Vite middleware.
-- **Alternatives considered:** Separate `backend/` directory with separate `package.json`. Would break existing root scripts and AI Studio single-server preview.
-- **Impact:** Clean modular monolith compatible with all existing npm scripts and frontend dev/prod serving.
+- **Decision:** Organize modular backend code under `backend/` (`backend/config`, `backend/models`, `backend/repositories`, `backend/services`, `backend/controllers`, `backend/routes`, `backend/middlewares`, `backend/validators`, `backend/jobs`, `backend/utils`) with `server.ts` at the repository root as the entrypoint, sharing root `package.json` and `tsconfig.json`.
+- **Why:** Keeps `backend/` naming clear while preserving single-service `tsx server.ts` and Vite middleware integration at root.
+- **Alternatives considered:** Separate `backend/package.json` workspace. Unnecessary duplication for single-service deployment.
+- **Impact:** Clean `backend/` modular monolith compatible with all root npm scripts and frontend dev/prod serving.
 - **Date:** 2026-12-04
 
 ## DEC-003

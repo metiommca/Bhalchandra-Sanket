@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
-import { connectDatabase, disconnectDatabase } from './server/config/database.ts';
-import { env } from './server/config/env.ts';
-import { logger } from './server/config/logger.ts';
-import { createApiApp } from './server/app.ts';
-import { OutboxWorker } from './server/jobs/outboxWorker.ts';
-import { seedDatabaseIfEmpty } from './server/seeds/seedDatabase.ts';
+import { connectDatabase, disconnectDatabase } from './backend/config/database.ts';
+import { env } from './backend/config/env.ts';
+import { logger } from './backend/config/logger.ts';
+import { createApiApp } from './backend/app.ts';
+import { OutboxWorker } from './backend/jobs/outboxWorker.ts';
+import { seedDatabaseIfEmpty } from './backend/seeds/seedDatabase.ts';
 
 async function startServer(): Promise<void> {
   await connectDatabase();
