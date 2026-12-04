@@ -1,0 +1,17 @@
+# Business Rules
+
+Enforced strictly on the backend regardless of client input:
+
+- **BR-001 (Tenant Isolation):** Store users (`owner`, `pharmacist`) may only read or mutate records belonging to their authenticated `storeId`. Any mismatch in `x-store-id`, query `storeId`, or body `storeId` is rejected (`403`) and logged as `SECURITY_CROSS_TENANT`.
+- **BR-002 (Suspended Store Lock):** Suspended stores cannot perform state-mutating operations (`403`) and are excluded from public patient search; historical data remains readable by admin/audit.
+- **BR-003 (Pending Store Discovery Lock):** Stores with `status: 'pending'` cannot appear in public patient search or availability listings until verified/activated by a Platform Admin (`ADM-01`).
+- **BR-004 (Expiry Exclusion):** Batches with `expiryDate <= referenceDate` or `status` in `['expired', 'quarantined', 'disposed', 'depleted']` cannot be sold in counter billing or exposed in patient availability. Expired incoming batches on receipt are automatically placed in `quarantined` status (`Expired on receipt/delivery`).
+- **BR-005 (FEFO Selection):** Eligible batches for a medicine are ordered ascending by `expiryDate` (First Expiry, First Out).
+- **BR-006 (Atomic Counter Sale & Idempotency):** Sale checkout validates all lines (existence, tenant ownership, non-expired, non-quarantined, sufficient quantity, prescription check if `requiresPrescription` is true, and `paymentConfirmed === true`) inside a MongoDB transaction. Stock decrements use conditional atomic updates (`quantity >= requestedQty`). Retries with the same `(storeId, idempotencyKey)` return the already-committed invoice without re-decrementing stock.
+- **BR-007 (Return to Quarantine):** Sales returns cannot exceed `(soldQty - alreadyReturnedQty)` per batch line. Returned units are NEVER added back to sellable batch stock; they create a separate `quarantined` batch and `RETURN_QUARANTINE` movement.
+- **BR-008 (Purchase Receipt Guard):** PO receipts cannot exceed `orderedQty` (`receivedQty + receiveQty <= orderedQty`) unless `allowExcessCorrection === true` AND actor role is `owner`. Duplicate `receiptIdempotencyKey` on a PO returns the existing receipt state without double-posting stock.
+- **BR-009 (Non-Negative Stock Adjustment):** Physical stock adjustments require a non-zero delta, explicit reason, and `owner` role (or `canAdjustStock` permission). Adjustments resulting in `afterQty < 0` are rejected.
+- **BR-010 (Financial Permissions & Ledger):** Expenses & P&L are restricted to `owner` or staff with `canViewExpenses`. Expenses require positive amount, date, and category; corrections preserve prior values in `corrections[]` and append an audit event. Daily close calculates `variance = countedCash - expectedCash` from server ledger records.
+- **BR-011 (Exact Patient Discovery):** Public patient search matches active catalogue entries by exact name/strength/form tokens; zero clinical substitute recommendations are returned. No private cost prices, margins, or supplier data are exposed publicly.
+- **BR-012 (Forecast Suppression):** Demand forecasting requires at least 3 distinct committed sales days and non-zero unit sales for a SKU; otherwise `sufficientData: false` and reorder suggestion is `0`. Reorder suggestions never auto-create POs.
+- **BR-013 (Append-Only Audit & Outbox):** All auth failures, role/store status changes, stock adjustments, sales, returns, PO receipts, expense edits, daily closes, and backup/restore tests write immutable `AuditEvent` records.

@@ -1,6 +1,3 @@
-import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 import type {
   AuditEvent,
   BackupSnapshot,
@@ -13,35 +10,15 @@ import type {
   StockMovement,
   Store,
   Supplier,
-  UserAccount,
-  UserPermissions,
-  UserRole,
-} from '../src/shared/types.ts';
+} from '../../src/shared/types.ts';
+import type { LicenceDoc } from '../models/Licence.model.ts';
+import type { UserDocument } from '../models/User.model.ts';
+import { hashPassword } from '../utils/crypto.ts';
 
-export interface StoredUser extends UserAccount {
-  passwordHash: string;
-}
-
-export interface PatientAlertSubscription {
-  id: string;
-  medicineId: string;
-  medicineName: string;
-  city: string;
-  email: string;
-  active: boolean;
-  createdAt: string;
-}
-
-export interface SessionRecord {
-  token: string;
-  userId: string;
-  createdAt: number;
-  expiresAt: number;
-}
-
-export interface DatabaseState {
+export interface SeedPayload {
   stores: Store[];
-  users: StoredUser[];
+  users: UserDocument[];
+  licences: LicenceDoc[];
   medicines: Medicine[];
   batches: Batch[];
   movements: StockMovement[];
@@ -52,29 +29,9 @@ export interface DatabaseState {
   dailyCloses: DailyClose[];
   auditEvents: AuditEvent[];
   backups: BackupSnapshot[];
-  patientSubscriptions: PatientAlertSubscription[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const DB_FILE = path.join(DATA_DIR, 'medistock-db.json');
-
-export function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
-  return `${salt}:${derived}`;
-}
-
-export function verifyPassword(password: string, storedHash: string): boolean {
-  const parts = storedHash.split(':');
-  if (parts.length !== 2) return false;
-  const [salt, originalHex] = parts;
-  const derived = crypto.scryptSync(password, salt, 64);
-  const original = Buffer.from(originalHex, 'hex');
-  if (derived.length !== original.length) return false;
-  return crypto.timingSafeEqual(derived, original);
-}
-
-export function createSeedState(): DatabaseState {
+export function buildSeedData(): SeedPayload {
   const defaultPasswordHash = hashPassword('medistock123');
 
   const stores: Store[] = [
@@ -158,7 +115,16 @@ export function createSeedState(): DatabaseState {
     },
   ];
 
-  const users: StoredUser[] = [
+  const licences: LicenceDoc[] = stores.map((s, idx) => ({
+    id: `LIC-ENT-${String(idx + 1).padStart(2, '0')}`,
+    storeId: s.id,
+    planName: 'Pilot Standard',
+    status: s.status === 'active' ? 'active' : 'pending',
+    activatedAt: s.verifiedAt,
+    activatedBy: s.verifiedBy,
+  }));
+
+  const users: UserDocument[] = [
     {
       id: 'USR-01',
       name: 'Asha Rao',
@@ -330,7 +296,6 @@ export function createSeedState(): DatabaseState {
   ];
 
   const batches: Batch[] = [
-    // TENANT-01 (Arogya Care Pharmacy)
     {
       id: 'BAT-01',
       storeId: 'TENANT-01',
@@ -482,8 +447,6 @@ export function createSeedState(): DatabaseState {
       status: 'available',
       receivedAt: '2026-11-25T13:15:00+05:30',
     },
-
-    // TENANT-02 (Sankalp Medicals)
     {
       id: 'BAT-201',
       storeId: 'TENANT-02',
@@ -529,8 +492,6 @@ export function createSeedState(): DatabaseState {
       status: 'available',
       receivedAt: '2026-11-26T14:00:00+05:30',
     },
-
-    // TENANT-03 (Nirmala Wellness Store)
     {
       id: 'BAT-301',
       storeId: 'TENANT-03',
@@ -561,8 +522,6 @@ export function createSeedState(): DatabaseState {
       status: 'available',
       receivedAt: '2026-11-19T12:00:00+05:30',
     },
-
-    // TENANT-04 (Prana Chemist — PENDING store! Must stay hidden from patient search)
     {
       id: 'BAT-401',
       storeId: 'TENANT-04',
@@ -578,8 +537,6 @@ export function createSeedState(): DatabaseState {
       status: 'available',
       receivedAt: '2026-12-01T10:00:00+05:30',
     },
-
-    // TENANT-05 (Vaidya Health Mart)
     {
       id: 'BAT-501',
       storeId: 'TENANT-05',
@@ -747,7 +704,6 @@ export function createSeedState(): DatabaseState {
     },
   ];
 
-  // Seed historical invoices so Today (03 Dec 2026) and 01-03 Dec P&L reconcile cleanly
   const sales: SaleInvoice[] = [
     {
       id: 'INV-2026-1048',
@@ -921,7 +877,6 @@ export function createSeedState(): DatabaseState {
       createdBy: 'Asha Rao',
       createdAt: '2026-12-03T09:40:00+05:30',
     },
-    // 02 Dec 2026
     {
       id: 'INV-2026-1042',
       storeId: 'TENANT-01',
@@ -996,7 +951,6 @@ export function createSeedState(): DatabaseState {
       createdBy: 'Asha Rao',
       createdAt: '2026-12-02T17:30:00+05:30',
     },
-    // 01 Dec 2026
     {
       id: 'INV-2026-1031',
       storeId: 'TENANT-01',
@@ -1140,6 +1094,7 @@ export function createSeedState(): DatabaseState {
   return {
     stores,
     users,
+    licences,
     medicines,
     batches,
     movements,
@@ -1150,259 +1105,5 @@ export function createSeedState(): DatabaseState {
     dailyCloses,
     auditEvents,
     backups,
-    patientSubscriptions: [],
   };
-}
-
-export class MediStockLedger {
-  private state: DatabaseState;
-  private sessions = new Map<string, SessionRecord>();
-  private loginFailures = new Map<string, { count: number; resetAt: number }>();
-  private writeLock: Promise<void> = Promise.resolve();
-
-  constructor() {
-    this.state = this.loadOrInit();
-  }
-
-  private loadOrInit(): DatabaseState {
-    try {
-      if (fs.existsSync(DB_FILE)) {
-        const raw = fs.readFileSync(DB_FILE, 'utf-8');
-        const parsed = JSON.parse(raw) as DatabaseState;
-        if (parsed && Array.isArray(parsed.stores) && Array.isArray(parsed.batches)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback to fresh seed if file is corrupted
-    }
-    const seed = createSeedState();
-    this.persistSync(seed);
-    return seed;
-  }
-
-  private persistSync(snapshot: DatabaseState = this.state): void {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const tmp = `${DB_FILE}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(snapshot, null, 2), 'utf-8');
-    fs.renameSync(tmp, DB_FILE);
-  }
-
-  public async withTransaction<T>(fn: (db: DatabaseState) => T | Promise<T>): Promise<T> {
-    const prev = this.writeLock;
-    let release!: () => void;
-    this.writeLock = new Promise<void>((res) => {
-      release = res;
-    });
-    await prev;
-    try {
-      const result = await fn(this.state);
-      this.persistSync(this.state);
-      return result;
-    } finally {
-      release();
-    }
-  }
-
-  public getState(): DatabaseState {
-    return this.state;
-  }
-
-  public createSession(userId: string): SessionRecord {
-    const token = crypto.randomBytes(32).toString('hex');
-    const now = Date.now();
-    const record: SessionRecord = {
-      token,
-      userId,
-      createdAt: now,
-      expiresAt: now + 12 * 60 * 60 * 1000,
-    };
-    this.sessions.set(token, record);
-    return record;
-  }
-
-  public getSession(token: string): SessionRecord | null {
-    const rec = this.sessions.get(token);
-    if (!rec) return null;
-    if (Date.now() > rec.expiresAt) {
-      this.sessions.delete(token);
-      return null;
-    }
-    return rec;
-  }
-
-  public deleteSession(token: string): void {
-    this.sessions.delete(token);
-  }
-
-  public checkLoginThrottle(key: string): { allowed: boolean; retryAfterSec?: number } {
-    const now = Date.now();
-    const entry = this.loginFailures.get(key);
-    if (!entry) return { allowed: true };
-    if (now > entry.resetAt) {
-      this.loginFailures.delete(key);
-      return { allowed: true };
-    }
-    if (entry.count >= 5) {
-      return { allowed: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
-    }
-    return { allowed: true };
-  }
-
-  public recordLoginFailure(key: string): void {
-    const now = Date.now();
-    const entry = this.loginFailures.get(key);
-    if (!entry || now > entry.resetAt) {
-      this.loginFailures.set(key, { count: 1, resetAt: now + 5 * 60 * 1000 });
-    } else {
-      entry.count += 1;
-    }
-  }
-
-  public clearLoginFailures(key: string): void {
-    this.loginFailures.delete(key);
-  }
-
-  public appendAudit(event: Omit<AuditEvent, 'id' | 'createdAt' | 'requestId'> & { requestId?: string }): AuditEvent {
-    const created: AuditEvent = {
-      id: `AUD-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
-      requestId: event.requestId ?? `req-${crypto.randomUUID().slice(0, 8)}`,
-      createdAt: new Date().toISOString(),
-      ...event,
-    };
-    this.state.auditEvents.unshift(created);
-    return created;
-  }
-
-  public sanitizeUser(u: StoredUser): UserAccount {
-    const { passwordHash: _ignored, ...safe } = u;
-    return safe;
-  }
-
-  public registerStoreAndOwner(input: {
-    storeName: string;
-    city: string;
-    address: string;
-    phone: string;
-    licenceNo: string;
-    gstin: string;
-    ownerName: string;
-    email: string;
-    password: string;
-  }): { store: Store; user: UserAccount } {
-    const normalizedEmail = input.email.trim().toLowerCase();
-    if (this.state.users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
-      throw new Error('EMAIL_EXISTS');
-    }
-    const storeId = `TENANT-${String(this.state.stores.length + 1).padStart(2, '0')}`;
-    const store: Store = {
-      id: storeId,
-      name: input.storeName.trim(),
-      shortName: input.storeName.trim().split(' ').slice(0, 2).join(' '),
-      city: input.city.trim() || 'Bengaluru',
-      address: input.address.trim(),
-      distanceKm: 2.5,
-      phone: input.phone.trim(),
-      ownerName: input.ownerName.trim(),
-      licenceNo: input.licenceNo.trim(),
-      gstin: input.gstin.trim(),
-      status: 'pending',
-      lastStockUpdatedAt: new Date().toISOString(),
-    };
-    const initials = input.ownerName
-      .trim()
-      .split(/\s+/)
-      .map((s) => s[0]?.toUpperCase() ?? '')
-      .join('')
-      .slice(0, 2);
-
-    const user: StoredUser = {
-      id: `USR-${crypto.randomUUID().slice(0, 6).toUpperCase()}`,
-      name: input.ownerName.trim(),
-      initials: initials || 'OW',
-      email: normalizedEmail,
-      passwordHash: hashPassword(input.password),
-      role: 'owner',
-      storeId,
-      shiftLabel: 'Owner • Shift 1',
-      status: 'active',
-      permissions: { canViewExpenses: true, canApproveReturns: true, canAdjustStock: true },
-    };
-
-    this.state.stores.push(store);
-    this.state.users.push(user);
-    this.appendAudit({
-      storeId,
-      actorName: `${user.name} (Owner)`,
-      actorRole: 'owner',
-      action: 'STORE_REGISTERED',
-      entity: storeId,
-      details: `New store ${store.name} submitted for admin verification`,
-    });
-    return { store, user: this.sanitizeUser(user) };
-  }
-
-  public addStaffUser(input: {
-    storeId: string;
-    name: string;
-    email: string;
-    role: UserRole;
-    permissions: UserPermissions;
-    actorName: string;
-  }): UserAccount {
-    const normalizedEmail = input.email.trim().toLowerCase();
-    if (this.state.users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
-      throw new Error('DUPLICATE_STAFF_EMAIL');
-    }
-    const initials = input.name
-      .trim()
-      .split(/\s+/)
-      .map((s) => s[0]?.toUpperCase() ?? '')
-      .join('')
-      .slice(0, 2);
-    const created: StoredUser = {
-      id: `USR-${crypto.randomUUID().slice(0, 6).toUpperCase()}`,
-      name: input.name.trim(),
-      initials: initials || 'ST',
-      email: normalizedEmail,
-      passwordHash: hashPassword('medistock123'),
-      role: input.role === 'admin' ? 'pharmacist' : input.role,
-      storeId: input.storeId,
-      shiftLabel: input.role === 'owner' ? 'Owner • Shift 2' : 'Pharmacist • Counter 2',
-      status: 'active',
-      permissions: input.permissions,
-    };
-    this.state.users.push(created);
-    this.appendAudit({
-      storeId: input.storeId,
-      actorName: input.actorName,
-      actorRole: 'owner',
-      action: 'STAFF_INVITED',
-      entity: created.id,
-      details: `Staff account provisioned for ${created.name} (${created.email})`,
-    });
-    return this.sanitizeUser(created);
-  }
-}
-
-export function isBatchExpired(expiryDate: string, referenceDate = '2026-12-03'): boolean {
-  return expiryDate <= referenceDate;
-}
-
-export function daysUntilExpiry(expiryDate: string, referenceDate = '2026-12-03'): number {
-  const ref = new Date(`${referenceDate}T00:00:00Z`).getTime();
-  const exp = new Date(`${expiryDate}T00:00:00Z`).getTime();
-  return Math.ceil((exp - ref) / (1000 * 60 * 60 * 24));
-}
-
-export function formatISTTimeLabel(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'Updated recently';
-  const hh = d.toLocaleTimeString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  return `Updated ${hh} IST`;
 }

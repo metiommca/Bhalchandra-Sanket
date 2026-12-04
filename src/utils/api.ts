@@ -38,12 +38,40 @@ export async function apiRequest<T>(url: string, options: RequestInit = {}): Pro
     credentials: 'include',
   });
 
-  const data = (await res.json().catch(() => ({}))) as { error?: string } & T;
+  if (res.status === 401 && !url.startsWith('/api/auth/login') && !url.startsWith('/api/auth/refresh')) {
+    const refreshRes = await fetch('/api/auth/refresh', {
+      method: 'POST',
+      credentials: 'include',
+    });
+    if (refreshRes.ok) {
+      const refreshed = (await refreshRes.json().catch(() => null)) as AuthSession | null;
+      if (refreshed?.token) {
+        setStoredToken(refreshed.token);
+        headers.set('Authorization', `Bearer ${refreshed.token}`);
+        const retryRes = await fetch(url, {
+          ...options,
+          headers,
+          credentials: 'include',
+        });
+        const retryData = (await retryRes.json().catch(() => ({}))) as {
+          error?: string;
+          message?: string;
+        } & T;
+        if (!retryRes.ok) {
+          throw new Error(retryData.error || retryData.message || `Request failed (${retryRes.status})`);
+        }
+        return retryData;
+      }
+    }
+    setStoredToken(null);
+  }
+
+  const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string } & T;
   if (!res.ok) {
     if (res.status === 401) {
       setStoredToken(null);
     }
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw new Error(data.error || data.message || `Request failed (${res.status})`);
   }
   return data;
 }
