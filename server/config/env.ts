@@ -1,6 +1,10 @@
+import fs from 'node:fs';
 import dotenv from 'dotenv';
 
 dotenv.config();
+if (fs.existsSync('/etc/secrets/.env')) {
+  dotenv.config({ path: '/etc/secrets/.env' });
+}
 
 export interface EnvConfig {
   nodeEnv: 'development' | 'test' | 'production';
@@ -31,7 +35,15 @@ export function loadEnv(): EnvConfig {
 
   const jwtSecret = process.env.JWT_SECRET?.trim();
   if (!jwtSecret && nodeEnv === 'production') {
-    throw new Error('JWT_SECRET environment variable must be set in production.');
+    throw new Error(
+      'JWT_SECRET environment variable must be set in production (add it in Render Dashboard -> Environment -> Environment Variables, or as Secret File /etc/secrets/.env).'
+    );
+  }
+
+  if (!process.env.MONGODB_URI?.trim() && nodeEnv === 'production') {
+    throw new Error(
+      'MONGODB_URI environment variable must be set in production (add your MongoDB Atlas replica-set URI in Render Dashboard -> Environment).'
+    );
   }
 
   const refDate = process.env.REFERENCE_DATE?.trim() || '';
